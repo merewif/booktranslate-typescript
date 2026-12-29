@@ -14,7 +14,9 @@ import { BookTranslate } from 'booktranslate-sdk';
 const apiKey = process.env.BT_API_KEY;
 if (!apiKey) throw new Error('Missing API key');
 const client = new BookTranslate({apiKey});
-for (const book of await client.listProjects()) {
+const books = await client.listProjects();
+
+for (const book of books) {
   console.log(book.id, book.state_description, book.action_required);
 }
 ```
