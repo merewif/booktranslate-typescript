@@ -1,4 +1,4 @@
-// Generated from docs/publisher-api.openapi.json. Run node scripts/publisher/generate.mjs.
+// Generated from https://www.booktranslate.ai/developers/openapi.json
 
 import { z } from 'zod';
 
