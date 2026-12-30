@@ -67,6 +67,8 @@ export const ManuscriptSchema = z.strictObject({
     }),
   ]),
   apply_character_credits: z.boolean().exactOptional(),
+  /** Use independent glossary review for this new book. With auto_start, adopt approved terms and start even if none qualify. Requires glossary permission and an enabled rollout. */
+  review_glossary: z.boolean().exactOptional(),
   /** Request a single start once preparation and holds permit it. */
   auto_start: z.boolean().exactOptional(),
   is_fiction: z.boolean().exactOptional(),
@@ -114,6 +116,19 @@ export const ProjectActionRequiredSchema = z
   ])
   .nullable();
 export type ProjectActionRequired = z.infer<typeof ProjectActionRequiredSchema>;
+
+export const AutoStartSchema = z.strictObject({
+  auto_start: z.boolean(),
+  glossary_review: z.enum(['legacy', 'pending', 'reviewing', 'paused', 'complete', 'skipped']),
+  can_start_manually: z.boolean(),
+});
+export type AutoStart = z.infer<typeof AutoStartSchema>;
+
+export const AutoStartOptionsSchema = z.strictObject({
+  /** Enable approved term adoption and one automatic start, disable it, retry a failed review, or explicitly start a paused book with existing terms only. */
+  action: z.enum(['enable', 'disable', 'retry', 'manual']),
+});
+export type AutoStartOptions = z.infer<typeof AutoStartOptionsSchema>;
 
 export const BookSchema = z.strictObject({
   id: z.string().min(1),

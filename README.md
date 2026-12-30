@@ -32,3 +32,7 @@ The SDK supports uploading a manuscript, requesting a quote, ordering a translat
 ## License
 
 The client is MIT licensed. The hosted service requires a BookTranslate.ai account and is subject to the [API terms](https://www.booktranslate.ai/terms#api-credits).
+
+## Reviewed glossary and automatic start
+
+To adopt reviewed terms and start immediately after preparation, set `review_glossary` and `auto_start` to true before requesting a quote. See [automatic start with reviewed terminology](https://www.booktranslate.ai/developers/docs#automatic-start-with-reviewed-terminology).

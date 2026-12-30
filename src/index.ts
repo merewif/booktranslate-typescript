@@ -18,6 +18,8 @@ export type {
   ProjectActionRequired,
   Balance,
   StartOptions,
+  AutoStart,
+  AutoStartOptions,
   Upload,
   UploadRequest,
   Purchase,
@@ -195,6 +197,12 @@ export class BookTranslate {
     );
   }
   /** Start or resume. Confirm an empty glossary only after reviewing suggestions. */
+  getAutoStart(id: string): Promise<C.AutoStart> {
+    return this.#read(C.AutoStartSchema, book(id) + '/auto-start');
+  }
+  setAutoStart(id: string, action: C.AutoStartOptions['action']): Promise<C.AutoStart> {
+    return this.#read(C.AutoStartSchema, book(id) + '/auto-start', C.AutoStartOptionsSchema.parse({ action }));
+  }
   start(id: string, options: C.StartOptions = {}): Promise<C.Book> {
     return this.#read(C.BookSchema, book(id) + '/start', C.StartOptionsSchema.parse(options));
   }
